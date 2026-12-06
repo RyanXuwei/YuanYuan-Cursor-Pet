@@ -37,9 +37,9 @@
 | ✋ **伸手就能玩** | 拖曳拎起圓圓，牠會隨滑鼠晃動；甩出網球看牠追；拖動飯碗餵零食，吃到一半把碗搶走，牠會追過去繼續吃。 |
 | 🫧 **意外的小驚喜** | 偶爾被泡泡帶著飄起來，或從視窗邊緣探頭偷看你。 |
 | 🎬 **看影片不打擾** | 影片、YouTube 或 F11 全螢幕時自動躲起來，離開全螢幕再回來。 |
-| 🏠 **想專心就關進狗籠** | 在網頁按右鍵，就能讓圓圓不要出現在這個網站。 |
+| 🏠 **想專心就關進狗籠** | 按工具列圖示的「加入狗籠」、快捷鍵 Alt+Shift+Y 或網頁右鍵，就能讓圓圓不要出現在這個網站；禁止右鍵的網站也能用。 |
 | 🌏 **五種語言** | 繁體中文、简体中文、English、日本語、한국어，跟著瀏覽器語言自動切換。 |
-| 🔒 **安心又輕巧** | 必要權限仍為 storage 與 contextMenus，不讀取網頁內容、沒有廣告追蹤；預設不連網。啟用寵物消息後，才使用可選的 Google News 存取權抓取 RSS。 |
+| 🔒 **安心又輕巧** | 必要權限為 storage、contextMenus 與 activeTab（只在你按下時讀取目前網站網域），不讀取網頁內容、沒有廣告追蹤；預設不連網。啟用寵物消息後，才使用可選的 Google News 存取權抓取 RSS。 |
 
 <div align="center">
 
@@ -56,7 +56,7 @@
 - **直接互動**：拖曳拎起圓圓（隨滑鼠晃動、放手短距離落地）、拖球投擲、拖動或點擊飯碗餵食；球與飯碗隨圓圓大小等比例縮放（48–160 px）。
 - **球的物理**：固定地板高度、預設彈跳高度、只在左右邊界反彈。
 - **全螢幕自動隱藏**：影片全螢幕、YouTube 全螢幕或瀏覽器全螢幕（F11）時隱藏，離開後恢復。
-- **狗籠名單**：右鍵網頁可加入或移出目前網站，設定面板可管理名單。同網域全部路徑適用，子網域分開。
+- **狗籠名單**：設定面板「狗籠名單」旁的「＋ 加入目前網站」按鈕、快捷鍵 Alt+Shift+Y（可在 chrome://extensions/shortcuts 更改）或網頁右鍵都能加入或移出目前網站，設定面板可管理名單。同網域全部路徑適用，子網域分開。
 - **五種語言**：繁體中文、简体中文、English、日本語、한국어。
 
 <div align="center">
@@ -91,7 +91,7 @@
 
 ## English
 
-**YuanYuan Cursor Pet** puts an autonomous little white dog on your web pages. It walks, sniffs, fetches, eats treats, naps, digs and peeks from the window edge, choosing what to do based on the personality you pick. Pick it up and it sways with your mouse, throw the ball, or drag the bowl to feed it. It hides automatically in fullscreen video, can be kept off any site from the right-click menu, and speaks English, 繁體中文, 简体中文, 日本語 and 한국어. Required permissions remain storage and contextMenus. It never reads page content and has no advertising tracking. Optional pet news, off by default, requests access to Google News RSS; cache and read status stay in this Chrome profile.
+**YuanYuan Cursor Pet** puts an autonomous little white dog on your web pages. It walks, sniffs, fetches, eats treats, naps, digs and peeks from the window edge, choosing what to do based on the personality you pick. Pick it up and it sways with your mouse, throw the ball, or drag the bowl to feed it. It hides automatically in fullscreen video, can be kept off any site from the toolbar panel, the Alt+Shift+Y shortcut or the right-click menu (works even on sites that block right-click), and speaks English, 繁體中文, 简体中文, 日本語 and 한국어. Required permissions are storage, contextMenus and activeTab (reads the current site's domain only when you ask). It never reads page content and has no advertising tracking. Optional pet news, off by default, requests access to Google News RSS; cache and read status stay in this Chrome profile.
 
 **Install:** get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/yuanyuan-cursor-pet/feodmaldlbhnchhncfacjnpeljcgidap) and click **Add to Chrome**. To install manually instead, download the latest ZIP from [Releases](https://github.com/RyanXuwei/YuanYuan-Cursor-Pet/releases/latest), unzip it, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select the `YuanYuan-Cursor-Pet` folder.
 
@@ -106,7 +106,7 @@ Thanks for keeping my creativity going! 自願支持，不影響擴充功能使�
 
 <div align="center">
 
-Made by [Ryan Hsu](https://github.com/RyanXuwei) · BitingBox Studio　｜　[隱私權政策 / Privacy](https://ryanxuwei.github.io/YuanYuan-Cursor-Pet/privacy.html)　｜　目前版本：1.11.0
+Made by [Ryan Hsu](https://github.com/RyanXuwei) · BitingBox Studio　｜　[隱私權政策 / Privacy](https://ryanxuwei.github.io/YuanYuan-Cursor-Pet/privacy.html)　｜　目前版本：1.14.0
 
 </div>
 
@@ -117,7 +117,7 @@ Made by [Ryan Hsu](https://github.com/RyanXuwei) · BitingBox Studio　｜　[�
 - 工作室：BitingBox Studio
 - 程式製作年份：2026
 - 程式製作日期：2026-11-15
-- 目前版本：1.11.0
+- 目前版本：1.14.0
 - 圖像素材為 AI 輔助生成的視覺近似。
 - [在 GitHub 查看 Ryan Hsu 的作品](https://github.com/RyanXuwei)
 
@@ -156,3 +156,12 @@ v1.12.3：修正更新／重新載入後舊分頁出現 Extension context invali
 [新聞規格與操作教學](YuanYuan-Cursor-Pet/寵物消息使用說明.md) · [隱私說明](https://ryanxuwei.github.io/YuanYuan-Cursor-Pet/privacy.html)
 
 GitHub 發布包為 v1.13.0；Chrome 商店更新仍需另行送審。
+
+## 禁止右鍵的網站也能關狗籠（v1.14.0）
+
+有些網站會擋右鍵，原生右鍵選單出不來。現在可以：
+
+- 點工具列圖示，設定面板「狗籠名單」旁按「＋ 加入目前網站」，再按一次（變成「－ 移出目前網站」）就移出。
+- 按快捷鍵 **Alt+Shift+Y**，在目前網站加入／移出狗籠（快捷鍵可到 chrome://extensions/shortcuts 更改；若與其他擴充功能衝突，Chrome 可能不會預設指派）。
+
+新增的 activeTab 權限不會跳出安裝警告，只在你點圖示或按快捷鍵的當下讀取目前分頁網域。

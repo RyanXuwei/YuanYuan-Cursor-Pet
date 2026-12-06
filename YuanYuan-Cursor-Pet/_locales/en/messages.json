@@ -4,5 +4,8 @@
   },
   "extensionDescription": {
     "message": "An autonomous cursor pet: play fetch, feed treats, nap, explore and keep you company."
+  },
+  "cageToggleCommand": {
+    "message": "Add or remove the current website from the dog cage list"
   }
 }
