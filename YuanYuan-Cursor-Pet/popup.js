@@ -54,6 +54,7 @@ $('language').addEventListener('change',e=>save({language:e.target.value}));
 chrome.tabs.query({active:true,currentWindow:true}).then(([tab])=>{currentHost=globalThis.YuanYuanCage.hostname(tab?.url);render();},()=>{});
 chrome.commands.getAll().then(list=>{cageShortcutKey=list.find(c=>c.name==='toggle-cage')?.shortcut||'';render();},()=>{});
 $('cageCurrentToggle').addEventListener('click',async e=>{
+ e.preventDefault();e.stopPropagation();
  const button=e.currentTarget,caged=globalThis.YuanYuanCage.normalize(settings.cageSites).includes(currentHost);
  button.disabled=true;
  try{const res=await chrome.runtime.sendMessage({type:caged?'yuanyuan-cage-remove':'yuanyuan-cage-add',hostname:currentHost});if(!res?.ok)throw Error('cage');settings.cageSites=res.sites;statusKey='saved';}
@@ -62,8 +63,7 @@ $('cageCurrentToggle').addEventListener('click',async e=>{
 });
 function renderCurrentCage(tr){
  const button=$('cageCurrentToggle'),caged=globalThis.YuanYuanCage.normalize(settings.cageSites).includes(currentHost);
- $('cageCurrentHost').textContent=currentHost?i18n.format(tr.cageCurrent,{host:currentHost}):tr.cageUnavailable;
- button.hidden=!currentHost;button.textContent=caged?tr.cageRemove:tr.cageAdd;button.classList.toggle('caged',caged);button.setAttribute('aria-pressed',String(caged));
+ button.hidden=!currentHost;button.textContent=caged?tr.cageRemoveShort:tr.cageAddShort;button.title=currentHost?i18n.format(tr.cageCurrent,{host:currentHost})+' · '+(caged?tr.cageRemove:tr.cageAdd):'';button.setAttribute('aria-label',button.title);button.classList.toggle('caged',caged);button.setAttribute('aria-pressed',String(caged));
  $('cageShortcut').textContent=cageShortcutKey===null?'':cageShortcutKey?i18n.format(tr.cageShortcut,{key:cageShortcutKey}):tr.cageShortcutNone;
 }
 function renderCage(tr){
