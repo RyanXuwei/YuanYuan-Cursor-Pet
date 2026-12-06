@@ -32,10 +32,17 @@ async function onCageClick(info){
 }
 chrome.contextMenus.onClicked.addListener(info=>{onCageClick(info).catch(console.error);});
 chrome.runtime.onMessage.addListener((message,sender,reply)=>{
- if(message?.type!=='yuanyuan-cage-remove'||sender.url!==chrome.runtime.getURL('popup.html'))return;
- updateSites('remove',message.hostname).then(sites=>reply({ok:true,sites}),()=>reply({ok:false}));
+ if(!['yuanyuan-cage-add','yuanyuan-cage-remove'].includes(message?.type)||sender.url!==chrome.runtime.getURL('popup.html'))return;
+ updateSites(message.type==='yuanyuan-cage-add'?'add':'remove',message.hostname).then(sites=>reply({ok:true,sites}),()=>reply({ok:false}));
  return true;
 });
+// Keyboard shortcut: works even on sites that block the right-click menu.
+async function toggleCage(tab){
+ const host=cage.hostname(tab?.url);if(!host)return;
+ const saved=await chrome.storage.local.get('cageSites');
+ await updateSites(cage.normalize(saved.cageSites).includes(host)?'remove':'add',host);
+}
+chrome.commands.onCommand.addListener((command,tab)=>{if(command==='toggle-cage')toggleCage(tab).catch(console.error);});
 
 let petCache=null;
 async function serializedPet(){

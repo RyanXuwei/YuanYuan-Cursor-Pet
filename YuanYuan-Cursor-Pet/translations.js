@@ -372,6 +372,13 @@ globalThis.YuanYuanTranslations={
 };
 Object.entries({en:['Customize pet','Current pet: ','Original YuanYuan'],'zh-TW':['自訂寵物／替換教學','目前寵物：','原版圓圓'],'zh-CN':['自定义宠物／替换教程','当前宠物：','原版圆圆'],ja:['ペットのカスタマイズ','現在のペット：','オリジナル'],ko:['반려동물 꾸미기','현재 펫: ','기본 위안위안']}).forEach(([code,v])=>Object.assign(globalThis.YuanYuanTranslations[code],{customizePet:v[0],customActive:v[1],customDefault:v[2]}));
 Object.entries({en:['Your custom pet','Replace all pet animations with your own character. Includes ChatGPT prompts, original YuanYuan comparisons and an import guide.'],'zh-TW':['自訂寵物外觀','將所有寵物動作換成自己的角色。內附 ChatGPT 生成提示詞、圓圓原版對照與圖片匯入教學。'],'zh-CN':['自定义宠物外观','将所有宠物动作换成自己的角色。内附 ChatGPT 生成提示词、圆圆原版对照与图片导入教程。'],ja:['ペットの見た目を変更','すべての動作を自分のキャラクターに変更。ChatGPT 用プロンプト、圓圓の比較プレビュー、画像の読み込みガイドを用意。'],ko:['나만의 펫 꾸미기','모든 펫 동작을 나만의 캐릭터로 바꾸세요. ChatGPT 프롬프트, 원본 비교 미리보기, 이미지 가져오기 안내를 제공합니다.']}).forEach(([code,v])=>Object.assign(globalThis.YuanYuanTranslations[code],{customPetTitle:v[0],customPetIntro:v[1]}));
+Object.entries({
+en:['Current website: {host}','The cage list can only be used on regular websites (http/https).','Shortcut: {key} (adds or removes the current website)','No shortcut set. You can set one at chrome://extensions/shortcuts.','Use the button above, the keyboard shortcut or the right-click menu to add or remove the current website (the first two also work on sites that block right-click). All pages on that hostname are hidden; subdomains are separate. Stored only on this device.'],
+'zh-TW':['目前網站：{host}','狗籠名單只能用在一般網站（http／https）。','快捷鍵：{key}（加入或移出目前網站）','尚未設定快捷鍵，可到 chrome://extensions/shortcuts 設定。','用上方按鈕、快捷鍵或網頁右鍵都能加入或移出目前網站（前兩種在禁止右鍵的網站也能用）。同一網域的所有頁面都隱藏，子網域分開管理；名單只存在本機。'],
+'zh-CN':['当前网站：{host}','狗笼名单只能用于普通网站（http／https）。','快捷键：{key}（加入或移出当前网站）','尚未设置快捷键，可到 chrome://extensions/shortcuts 设置。','使用上方按钮、快捷键或网页右键都能加入或移出当前网站（前两种在禁止右键的网站也能用）。同一域名的所有页面都会隐藏，子域名单独管理；名单仅保存在本机。'],
+ja:['現在のサイト：{host}','ケージリストは通常のウェブサイト（http/https）でのみ使えます。','ショートカット：{key}（現在のサイトを追加・解除）','ショートカットが未設定です。chrome://extensions/shortcuts で設定できます。','上のボタン、ショートカット、または右クリックで現在のサイトを追加・解除できます（ボタンとショートカットは右クリック禁止のサイトでも使えます）。同じホスト名の全ページで非表示になります。サブドメインは別に管理し、リストは端末内に保存します。'],
+ko:['현재 사이트: {host}','펫 숨김 목록은 일반 웹사이트(http/https)에서만 사용할 수 있습니다.','단축키: {key} (현재 사이트 추가/해제)','단축키가 설정되지 않았습니다. chrome://extensions/shortcuts 에서 설정할 수 있습니다.','위 버튼, 단축키 또는 우클릭 메뉴로 현재 사이트를 추가하거나 해제하세요(버튼과 단축키는 우클릭을 막은 사이트에서도 작동합니다). 같은 호스트의 모든 페이지에서 숨기며 하위 도메인은 별도로 관리합니다. 목록은 기기에만 저장됩니다.']
+}).forEach(([code,v])=>Object.assign(globalThis.YuanYuanTranslations[code],{cageCurrent:v[0],cageUnavailable:v[1],cageShortcut:v[2],cageShortcutNone:v[3],cageHint:v[4]}));
 globalThis.YuanYuanI18n=(()=>{
   'use strict';
   const all=globalThis.YuanYuanTranslations,codes=Object.keys(all);

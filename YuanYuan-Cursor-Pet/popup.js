@@ -2,7 +2,7 @@
 const policy=globalThis.YuanYuanPolicy,i18n=globalThis.YuanYuanI18n;
 const defaults={enabled:true,size:96,mischief:2,language:'auto',cageSites:[],allowed:[...policy.ids]};
 const htmlLang={en:'en','zh-TW':'zh-Hant','zh-CN':'zh-Hans',ja:'ja',ko:'ko'};
-let settings={...defaults},statusKey='ready';
+let settings={...defaults},statusKey='ready',currentHost='',cageShortcutKey=null;
 const $=id=>document.getElementById(id),status=$('status');
 const t=()=>i18n.get(settings.language);
 async function save(change){
@@ -51,7 +51,23 @@ $('size').addEventListener('input',e=>$('sizeValue').textContent=e.target.value+
 $('mischief').addEventListener('change',e=>save({mischief:Number(e.target.value)}));
 $('language').addEventListener('change',e=>save({language:e.target.value}));
 
+chrome.tabs.query({active:true,currentWindow:true}).then(([tab])=>{currentHost=globalThis.YuanYuanCage.hostname(tab?.url);render();},()=>{});
+chrome.commands.getAll().then(list=>{cageShortcutKey=list.find(c=>c.name==='toggle-cage')?.shortcut||'';render();},()=>{});
+$('cageCurrentToggle').addEventListener('click',async e=>{
+ const button=e.currentTarget,caged=globalThis.YuanYuanCage.normalize(settings.cageSites).includes(currentHost);
+ button.disabled=true;
+ try{const res=await chrome.runtime.sendMessage({type:caged?'yuanyuan-cage-remove':'yuanyuan-cage-add',hostname:currentHost});if(!res?.ok)throw Error('cage');settings.cageSites=res.sites;statusKey='saved';}
+ catch{statusKey='error';}
+ button.disabled=false;render();
+});
+function renderCurrentCage(tr){
+ const button=$('cageCurrentToggle'),caged=globalThis.YuanYuanCage.normalize(settings.cageSites).includes(currentHost);
+ $('cageCurrentHost').textContent=currentHost?i18n.format(tr.cageCurrent,{host:currentHost}):tr.cageUnavailable;
+ button.hidden=!currentHost;button.textContent=caged?tr.cageRemove:tr.cageAdd;button.classList.toggle('caged',caged);button.setAttribute('aria-pressed',String(caged));
+ $('cageShortcut').textContent=cageShortcutKey===null?'':cageShortcutKey?i18n.format(tr.cageShortcut,{key:cageShortcutKey}):tr.cageShortcutNone;
+}
 function renderCage(tr){
+ renderCurrentCage(tr);
  const list=$('cageList');list.replaceChildren();
  const sites=globalThis.YuanYuanCage.normalize(settings.cageSites);
  if(!sites.length){const p=document.createElement('p');p.className='note';p.textContent=tr.cageEmpty;list.append(p);return;}

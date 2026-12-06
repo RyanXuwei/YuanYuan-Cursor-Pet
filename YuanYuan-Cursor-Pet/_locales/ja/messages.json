@@ -4,5 +4,8 @@
   },
   "extensionDescription": {
     "message": "行動スタイルに合わせて動くペット。ボール遊び、おやつ、お昼寝、お散歩を楽しみながらそばにいます。"
+  },
+  "cageToggleCommand": {
+    "message": "現在のサイトをケージリストに追加・解除"
   }
 }

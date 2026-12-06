@@ -4,5 +4,8 @@
   },
   "extensionDescription": {
     "message": "성격에 따라 스스로 움직이는 커서 펫. 공놀이, 간식, 낮잠, 산책으로 곁을 지켜 줍니다."
+  },
+  "cageToggleCommand": {
+    "message": "현재 사이트를 펫 숨김 목록에 추가/해제"
   }
 }

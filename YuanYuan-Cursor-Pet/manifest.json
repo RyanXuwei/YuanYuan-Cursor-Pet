@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "__MSG_extensionDescription__",
   "permissions": [
     "storage",
-    "contextMenus"
+    "contextMenus",
+    "activeTab"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -15,6 +16,14 @@
       "32": "assets/icon32.png",
       "48": "assets/icon48.png",
       "128": "assets/icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-cage": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y"
+      },
+      "description": "__MSG_cageToggleCommand__"
     }
   },
   "icons": {
